@@ -277,6 +277,7 @@
   const musicLabel = musicToggle ? musicToggle.querySelector('.music-label') : null;
 
   document.body.classList.add('locked');
+  document.body.classList.add('awaiting-wish');
 
   if (openBtn && entryScreen && mainContent) {
     openBtn.addEventListener('click', () => {
@@ -319,6 +320,7 @@
   const candleSmoke = document.getElementById('candle-smoke');
   const cakeInstruction = document.getElementById('cake-instruction');
   const wishMessage = document.getElementById('wish-message');
+  const scrollCue = document.getElementById('scroll-cue');
   const celebrationLayer = document.getElementById('celebration-layer');
   let candleBlown = false;
 
@@ -515,6 +517,14 @@
       if (wishMessage) wishMessage.classList.add('is-visible');
 
       launch3DBalloonsAndSparkles();
+
+      window.setTimeout(() => {
+        document.body.classList.remove('awaiting-wish');
+        if (scrollCue) {
+          scrollCue.classList.add('is-visible');
+          scrollCue.setAttribute('aria-hidden', 'false');
+        }
+      }, 1100);
     });
   }
 
@@ -614,6 +624,7 @@
     lightbox.classList.add('is-open');
     lightbox.setAttribute('aria-hidden', 'false');
     document.body.classList.add('locked');
+  document.body.classList.add('awaiting-wish');
   }
 
   function closeLightbox() {

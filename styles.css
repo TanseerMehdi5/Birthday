@@ -57,6 +57,52 @@ body.locked {
   overflow: hidden;
 }
 
+/* Hide lower sections & lock scroll until the candle is blown out */
+body.awaiting-wish {
+  overflow-y: hidden;
+}
+
+body.awaiting-wish #gallery,
+body.awaiting-wish #letter,
+body.awaiting-wish .site-footer {
+  display: none;
+}
+
+body:not(.awaiting-wish) #gallery,
+body:not(.awaiting-wish) #letter,
+body:not(.awaiting-wish) .site-footer {
+  animation: lowerReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes lowerReveal {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.scroll-cue {
+  margin-top: 1.25rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lavender-soft);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.scroll-cue.is-visible {
+  opacity: 0.9;
+  transform: translateY(0);
+  animation: scrollBob 2.2s ease-in-out infinite 1s;
+}
+
+@keyframes scrollBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
 /* Bokeh Canvas & Ambient Auras */
 #bokeh-canvas {
   position: fixed;
