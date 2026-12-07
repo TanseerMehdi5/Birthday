@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Sadii from your Mehdi</title>
+
+  <!-- Google Fonts: Cinzel, Playfair Display, Montserrat, Great Vibes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Soft Lavender & Cherry-Petal Glowing Bokeh Canvas -->
+  <canvas id="bokeh-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient Lavender & Cherry Aura -->
+  <div class="ambient-aura aura-lavender" aria-hidden="true"></div>
+  <div class="ambient-aura aura-cherry" aria-hidden="true"></div>
+
+  <!-- Floating 3D Balloons & Sparkles Layer (triggered on candle blow-out) -->
+  <div id="celebration-layer" aria-hidden="true"></div>
+
+  <!-- Floating Music Mute/Unmute Toggle (Top-Right) -->
+  <button
+    id="music-toggle"
+    class="music-toggle hidden"
+    type="button"
+    aria-label="Mute background music"
+    title="Toggle Violin Music"
+  >
+    <span class="music-icon-unmuted" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+    </span>
+    <span class="music-icon-muted" aria-hidden="true" style="display: none;">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </span>
+    <span class="music-label">Violin On</span>
+  </button>
+
+  <!-- =========================================================
+       SECTION 1: INTERACTIVE ENTRY SCREEN (3D VELVET CURTAIN)
+       ========================================================= -->
+  <div id="entry-screen" class="entry-screen" role="dialog" aria-modal="true" aria-labelledby="entry-title">
+    <div class="entry-frame">
+      <div class="entry-corner corner-tl" aria-hidden="true"></div>
+      <div class="entry-corner corner-tr" aria-hidden="true"></div>
+      <div class="entry-corner corner-bl" aria-hidden="true"></div>
+      <div class="entry-corner corner-br" aria-hidden="true"></div>
+
+      <div class="entry-content">
+        <p class="entry-kicker">A Velvet Celebration</p>
+        <h2 id="entry-title" class="entry-subtitle">For Sadii, From His Mehdi</h2>
+
+        <button id="open-surprise-btn" class="wax-seal-btn" type="button">
+          <span class="wax-seal-ring"></span>
+          <span class="wax-seal-inner">
+            <span class="wax-seal-monogram" aria-hidden="true">S</span>
+            <span class="wax-seal-text">Tap to Open Your Birthday Surprise</span>
+          </span>
+        </button>
+
+        <p class="entry-hint">Turn up your volume for a romantic solo violin melody</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN EXPERIENCE
+       ========================================================= -->
+  <main id="main-content" class="main-content" aria-hidden="true">
+    <!-- =======================================================
+         SECTION 2: HERO, REALISTIC 3D CAKE & 3D BALLOONS
+         ======================================================= -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-container">
+        <p class="hero-eyebrow reveal-on-scroll">Under the Velvet Sky</p>
+
+        <!-- EDITABLE: Change the heading or recipient's name below -->
+        <h1 class="hero-title reveal-on-scroll">
+          Happy Birthday <span class="recipient-name">Sadii</span> from your Mehdi
+        </h1>
+
+        <div class="lavender-divider reveal-on-scroll" aria-hidden="true">
+          <span class="divider-line"></span>
+          <span class="divider-diamond"></span>
+          <span class="divider-line"></span>
+        </div>
+
+        <!-- Realistic Sculpted 3D Birthday Cake -->
+        <div class="cake-stage reveal-on-scroll">
+          <div class="cake-ambient-glow" aria-hidden="true"></div>
+
+          <button
+            id="candle-trigger"
+            class="cake-3d-button"
+            type="button"
+            aria-label="Make a wish and tap the candle to blow it out"
+          >
+            <svg
+              class="realistic-cake-svg"
+              viewBox="0 0 420 420"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Realistic 3D multi-tiered cherry red and lavender birthday cake with fresh cherries and a glowing candle"
+            >
+              <defs>
+                <!-- Soft Contact Shadow Filter -->
+                <filter id="tierShadow" x="-20%" y="-20%" width="140%" height="150%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#090105" flood-opacity="0.65" />
+                </filter>
+                <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="5" />
+                </filter>
+                <filter id="smokeBlur" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="2.6" />
+                </filter>
+
+                <!-- 3D Cylindrical Shading: Stand (Brushed Lavender Porcelain) -->
+                <linearGradient id="standPlateGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#583E7E" />
+                  <stop offset="22%" stop-color="#D4BFE8" />
+                  <stop offset="44%" stop-color="#FFF8FA" />
+                  <stop offset="72%" stop-color="#B090D4" />
+                  <stop offset="100%" stop-color="#483069" />
+                </linearGradient>
+                <radialGradient id="standTopGrad" cx="45%" cy="40%" r="58%">
+                  <stop offset="0%" stop-color="#FFF8FA" />
+                  <stop offset="52%" stop-color="#E6E6FA" />
+                  <stop offset="86%" stop-color="#B695DA" />
+                  <stop offset="100%" stop-color="#7656A6" />
+                </radialGradient>
+
+                <!-- Bottom Tier: Deep Velvet Wine Buttercream -->
+                <linearGradient id="bottomTierCyl" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#2B040E" />
+                  <stop offset="18%" stop-color="#6B0E24" />
+                  <stop offset="38%" stop-color="#9E1B32" />
+                  <stop offset="52%" stop-color="#B5223D" />
+                  <stop offset="76%" stop-color="#5E0B1E" />
+                  <stop offset="100%" stop-color="#22020A" />
+                </linearGradient>
+                <radialGradient id="bottomTierTop" cx="45%" cy="42%" r="60%">
+                  <stop offset="0%" stop-color="#BA2542" />
+                  <stop offset="65%" stop-color="#7A1027" />
+                  <stop offset="100%" stop-color="#420614" />
+                </radialGradient>
+
+                <!-- Middle Tier: Rich Cherry Velvet Frosting -->
+                <linearGradient id="midTierCyl" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#4A0717" />
+                  <stop offset="20%" stop-color="#A61430" />
+                  <stop offset="40%" stop-color="#D91E43" />
+                  <stop offset="55%" stop-color="#E6395B" />
+                  <stop offset="78%" stop-color="#8C1028" />
+                  <stop offset="100%" stop-color="#3B0411" />
+                </linearGradient>
+                <radialGradient id="midTierTop" cx="45%" cy="42%" r="60%">
+                  <stop offset="0%" stop-color="#EB4668" />
+                  <stop offset="65%" stop-color="#A81432" />
+                  <stop offset="100%" stop-color="#5C081A" />
+                </radialGradient>
+
+                <!-- Top Tier: Whipped Lavender Cream -->
+                <linearGradient id="topTierCyl" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#5A3D82" />
+                  <stop offset="22%" stop-color="#B899DC" />
+                  <stop offset="42%" stop-color="#EFE7FA" />
+                  <stop offset="58%" stop-color="#D8C3EC" />
+                  <stop offset="80%" stop-color="#8A68B5" />
+                  <stop offset="100%" stop-color="#472E6B" />
+                </linearGradient>
+                <radialGradient id="topTierTop" cx="45%" cy="42%" r="60%">
+                  <stop offset="0%" stop-color="#FFF8FA" />
+                  <stop offset="50%" stop-color="#E6E6FA" />
+                  <stop offset="85%" stop-color="#B695DA" />
+                  <stop offset="100%" stop-color="#7D5BA8" />
+                </radialGradient>
+
+                <!-- Glossy Cherry Mirror Glaze -->
+                <linearGradient id="cherryGlazeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#E61C44" />
+                  <stop offset="45%" stop-color="#B30829" />
+                  <stop offset="100%" stop-color="#5E0315" />
+                </linearGradient>
+                <radialGradient id="cherryGlazeTop" cx="44%" cy="38%" r="62%">
+                  <stop offset="0%" stop-color="#FF4769" />
+                  <stop offset="40%" stop-color="#D2042D" />
+                  <stop offset="85%" stop-color="#85061F" />
+                  <stop offset="100%" stop-color="#4A0211" />
+                </radialGradient>
+
+                <!-- Glossy Lavender Cream Glaze -->
+                <linearGradient id="lavenderGlazeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FFF8FA" />
+                  <stop offset="45%" stop-color="#D8C3EC" />
+                  <stop offset="100%" stop-color="#8F6DBB" />
+                </linearGradient>
+
+                <!-- Fresh Glossy Cherry Fruit -->
+                <radialGradient id="freshCherryGrad" cx="35%" cy="30%" r="68%">
+                  <stop offset="0%" stop-color="#FF5E7E" />
+                  <stop offset="30%" stop-color="#C9082E" />
+                  <stop offset="72%" stop-color="#690317" />
+                  <stop offset="100%" stop-color="#2E0009" />
+                </radialGradient>
+
+                <!-- Buttercream Rosette Pearl -->
+                <radialGradient id="rosetteGrad" cx="35%" cy="30%" r="68%">
+                  <stop offset="0%" stop-color="#FFF8FA" />
+                  <stop offset="48%" stop-color="#E6E6FA" />
+                  <stop offset="85%" stop-color="#A584CC" />
+                  <stop offset="100%" stop-color="#694B94" />
+                </radialGradient>
+
+                <!-- Realistic Wax Candle -->
+                <linearGradient id="candleWaxGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#C2AED6" />
+                  <stop offset="32%" stop-color="#FFFDF9" />
+                  <stop offset="64%" stop-color="#F2EAF8" />
+                  <stop offset="100%" stop-color="#8C71AD" />
+                </linearGradient>
+
+                <!-- Realistic Multi-Layer Flame -->
+                <radialGradient id="flameGlowHalo" cx="50%" cy="55%" r="50%">
+                  <stop offset="0%" stop-color="rgba(255, 226, 150, 0.85)" />
+                  <stop offset="40%" stop-color="rgba(255, 165, 95, 0.35)" />
+                  <stop offset="100%" stop-color="rgba(255, 120, 80, 0)" />
+                </radialGradient>
+                <linearGradient id="flameOuterGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+                  <stop offset="0%" stop-color="#E85D04" />
+                  <stop offset="45%" stop-color="#FAA307" />
+                  <stop offset="85%" stop-color="#FFE699" />
+                  <stop offset="100%" stop-color="#FFFDF5" />
+                </linearGradient>
+                <radialGradient id="glazeReflectionGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="rgba(255, 230, 160, 0.72)" />
+                  <stop offset="55%" stop-color="rgba(255, 170, 120, 0.25)" />
+                  <stop offset="100%" stop-color="rgba(255, 150, 100, 0)" />
+                </radialGradient>
+              </defs>
+
+              <!-- Table Contact Shadow -->
+              <ellipse cx="210" cy="396" rx="145" ry="16" fill="rgba(5, 0, 3, 0.75)" filter="url(#softBlur)" />
+
+              <!-- 3D Pedestal Cake Stand -->
+              <g class="svg-cake-stand">
+                <ellipse cx="210" cy="386" rx="76" ry="12" fill="url(#standPlateGrad)" />
+                <ellipse cx="210" cy="383" rx="76" ry="10" fill="url(#standTopGrad)" />
+                <path d="M188 345 L232 345 L224 382 C224 386 196 386 196 382 Z" fill="url(#standPlateGrad)" />
+                <!-- Stand Plate Thickness Rim -->
+                <path d="M58 332 L58 340 C58 356 362 356 362 340 L362 332 Z" fill="url(#standPlateGrad)" filter="url(#tierShadow)" />
+                <ellipse cx="210" cy="332" rx="152" ry="20" fill="url(#standTopGrad)" />
+                <ellipse cx="210" cy="332" rx="142" ry="17" fill="none" stroke="rgba(255,248,250,0.45)" stroke-width="1" />
+              </g>
+
+              <!-- ================= BOTTOM TIER (DEEP VELVET WINE) ================= -->
+              <g class="svg-tier-bottom">
+                <!-- Contact shadow on cake stand -->
+                <ellipse cx="210" cy="330" rx="128" ry="16" fill="rgba(12, 1, 5, 0.65)" filter="url(#softBlur)" />
+                <!-- Cylinder body -->
+                <path d="M88 250 L88 320 C88 336 332 336 332 320 L332 250 Z" fill="url(#bottomTierCyl)" />
+                <!-- Subtle horizontal buttercream comb texture lines -->
+                <path d="M88 272 C88 286 332 286 332 272" fill="none" stroke="rgba(255,220,230,0.08)" stroke-width="1.5" />
+                <path d="M88 294 C88 308 332 308 332 294" fill="none" stroke="rgba(255,220,230,0.08)" stroke-width="1.5" />
+                <!-- Top face -->
+                <ellipse cx="210" cy="250" rx="122" ry="17" fill="url(#bottomTierTop)" />
+                <!-- Sculpted Lavender Buttercream Rosettes at Bottom Base -->
+                <g fill="url(#rosetteGrad)">
+                  <circle cx="96" cy="322" r="9" />
+                  <circle cx="114" cy="326" r="9.5" />
+                  <circle cx="134" cy="329" r="10" />
+                  <circle cx="155" cy="331" r="10.2" />
+                  <circle cx="177" cy="332" r="10.5" />
+                  <circle cx="199" cy="333" r="10.5" />
+                  <circle cx="221" cy="333" r="10.5" />
+                  <circle cx="243" cy="332" r="10.5" />
+                  <circle cx="265" cy="331" r="10.2" />
+                  <circle cx="286" cy="329" r="10" />
+                  <circle cx="306" cy="326" r="9.5" />
+                  <circle cx="324" cy="322" r="9" />
+                </g>
+              </g>
+
+              <!-- ================= MIDDLE TIER (RICH CHERRY VELVET) ================= -->
+              <g class="svg-tier-middle">
+                <!-- Contact shadow on bottom tier -->
+                <ellipse cx="210" cy="252" rx="100" ry="14" fill="rgba(10, 1, 4, 0.65)" filter="url(#softBlur)" />
+                <!-- Cylinder body -->
+                <path d="M116 176 L116 242 C116 256 304 256 304 242 L304 176 Z" fill="url(#midTierCyl)" />
+                <!-- Buttercream texture lines -->
+                <path d="M116 202 C116 215 304 215 304 202" fill="none" stroke="rgba(255,220,235,0.09)" stroke-width="1.3" />
+                <path d="M116 222 C116 235 304 235 304 222" fill="none" stroke="rgba(255,220,235,0.09)" stroke-width="1.3" />
+                <!-- Top face -->
+                <ellipse cx="210" cy="176" rx="94" ry="14" fill="url(#midTierTop)" />
+
+                <!-- Glossy Lavender Cream Drips -->
+                <path
+                  d="M116 176 C116 188 304 188 304 176 L304 190 C298 196 293 188 289 202 C285 215 278 194 271 196 C264 198 260 218 253 218 C246 218 242 195 234 197 C226 199 223 224 215 224 C207 224 204 198 195 198 C186 198 182 216 174 216 C166 216 163 196 155 196 C147 196 143 212 136 212 C129 212 126 194 120 192 C117 191 116 188 116 185 Z"
+                  fill="url(#lavenderGlazeGrad)"
+                  opacity="0.96"
+                />
+                <!-- Specular shine on lavender drips -->
+                <path d="M136 194 L136 207 M174 195 L174 211 M215 196 L215 218 M253 196 L253 212 M288 193 L288 200" stroke="rgba(255,255,255,0.65)" stroke-width="2" stroke-linecap="round" />
+
+                <!-- Base Rosettes -->
+                <g fill="url(#rosetteGrad)">
+                  <circle cx="123" cy="245" r="7.8" />
+                  <circle cx="140" cy="249" r="8.2" />
+                  <circle cx="158" cy="251" r="8.4" />
+                  <circle cx="177" cy="253" r="8.5" />
+                  <circle cx="197" cy="254" r="8.6" />
+                  <circle cx="217" cy="254" r="8.6" />
+                  <circle cx="237" cy="253" r="8.5" />
+                  <circle cx="256" cy="251" r="8.4" />
+                  <circle cx="274" cy="249" r="8.2" />
+                  <circle cx="292" cy="245" r="7.8" />
+                </g>
+              </g>
+
+              <!-- ================= TOP TIER (LAVENDER CREAM + CHERRY MIRROR GLAZE) ================= -->
+              <g class="svg-tier-top">
+                <!-- Contact shadow on middle tier -->
+                <ellipse cx="210" cy="177" rx="74" ry="11" fill="rgba(10, 1, 4, 0.6)" filter="url(#softBlur)" />
+                <!-- Cylinder body -->
+                <path d="M144 114 L144 170 C144 182 276 182 276 170 L276 114 Z" fill="url(#topTierCyl)" />
+                <!-- Glossy Cherry Red Mirror Glaze Pour & Drips -->
+                <path
+                  d="M144 114 C144 124 276 124 276 114 L276 128 C271 134 267 126 263 140 C259 152 253 131 247 132 C241 133 237 156 230 156 C223 156 220 132 213 133 C206 134 202 162 195 162 C188 162 185 135 178 134 C171 133 167 151 161 151 C155 151 152 132 147 131 C145 130 144 126 144 123 Z"
+                  fill="url(#cherryGlazeGrad)"
+                />
+                <!-- Top Mirror Glaze Surface -->
+                <ellipse cx="210" cy="114" rx="66" ry="11" fill="url(#cherryGlazeTop)" />
+                <!-- Mirror Glaze Specular Highlights -->
+                <path d="M161 132 L161 146 M195 133 L195 155 M230 133 L230 150 M263 130 L263 138" stroke="rgba(255, 190, 205, 0.6)" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M164 110 Q186 105 210 107" fill="none" stroke="rgba(255, 220, 230, 0.48)" stroke-width="2" stroke-linecap="round" />
+
+                <!-- Dynamic Candle Light Reflection on Glaze -->
+                <ellipse id="flame-reflection" class="svg-flame-reflection" cx="210" cy="114" rx="44" ry="7.5" fill="url(#glazeReflectionGrad)" />
+
+                <!-- Fresh Glossy Cherries & Piped Cream Swirls on Top Edge -->
+                <g class="cake-top-garnishes">
+                  <!-- Left Cherry -->
+                  <path d="M166 105 Q162 93 156 90" fill="none" stroke="#5A7A3A" stroke-width="1.6" stroke-linecap="round" />
+                  <circle cx="168" cy="110" r="7.5" fill="url(#freshCherryGrad)" />
+                  <ellipse cx="165.5" cy="107.5" rx="2.2" ry="1.3" transform="rotate(-25 165.5 107.5)" fill="rgba(255,255,255,0.75)" />
+
+                  <!-- Right Cherry -->
+                  <path d="M254 105 Q258 93 264 90" fill="none" stroke="#5A7A3A" stroke-width="1.6" stroke-linecap="round" />
+                  <circle cx="252" cy="110" r="7.5" fill="url(#freshCherryGrad)" />
+                  <ellipse cx="249.5" cy="107.5" rx="2.2" ry="1.3" transform="rotate(-25 249.5 107.5)" fill="rgba(255,255,255,0.75)" />
+
+                  <!-- Front-left & Front-right Lavender Cream Swirls -->
+                  <circle cx="183" cy="115" r="5.5" fill="url(#rosetteGrad)" />
+                  <circle cx="237" cy="115" r="5.5" fill="url(#rosetteGrad)" />
+                </g>
+
+                <!-- Top Tier Base Rosettes -->
+                <g fill="url(#rosetteGrad)">
+                  <circle cx="151" cy="172" r="6.5" />
+                  <circle cx="166" cy="175" r="6.8" />
+                  <circle cx="182" cy="177" r="7" />
+                  <circle cx="199" cy="178" r="7.1" />
+                  <circle cx="216" cy="178" r="7.1" />
+                  <circle cx="233" cy="177" r="7" />
+                  <circle cx="249" cy="175" r="6.8" />
+                  <circle cx="264" cy="172" r="6.5" />
+                </g>
+              </g>
+
+              <!-- ================= REALISTIC WAX CANDLE & FLAME ================= -->
+              <g class="svg-candle-group">
+                <!-- Candle Shadow on Glaze -->
+                <ellipse cx="210" cy="112" rx="10" ry="3" fill="rgba(20, 0, 8, 0.55)" />
+                <!-- Candle Cylinder -->
+                <path d="M204 62 L204 111 C204 113.5 216 113.5 216 111 L216 62 Z" fill="url(#candleWaxGrad)" />
+                <!-- Melted Wax Drip on Candle Side -->
+                <path d="M204 62 C204 66 207 65 207 74 C207 78 205 78 205 74 L204 68 Z" fill="#FFFDF9" opacity="0.9" />
+                <!-- Candle Top Rim -->
+                <ellipse cx="210" cy="62" rx="6" ry="2.2" fill="#FFFDF9" stroke="#D8C3EC" stroke-width="0.6" />
+                <!-- Wick -->
+                <path d="M210 62 L210 53" stroke="#241418" stroke-width="1.8" stroke-linecap="round" />
+
+                <!-- Realistic Multi-Layer Flame -->
+                <g id="candle-flame" class="svg-candle-flame">
+                  <circle cx="210" cy="39" r="34" fill="url(#flameGlowHalo)" />
+                  <path
+                    d="M210 17 C219 30 220 45 210 53 C200 45 201 30 210 17 Z"
+                    fill="url(#flameOuterGrad)"
+                  />
+                  <path
+                    d="M210 28 C214.5 36 215 46 210 51 C205 46 205.5 36 210 28 Z"
+                    fill="#FFFDF5"
+                    opacity="0.94"
+                  />
+                  <ellipse cx="210" cy="49" rx="3.2" ry="2.2" fill="rgba(90, 165, 255, 0.65)" />
+                </g>
+
+                <!-- Rising Smoke Wisps (Hidden until blown out) -->
+                <g id="candle-smoke" class="svg-candle-smoke" filter="url(#smokeBlur)" aria-hidden="true">
+                  <path
+                    class="smoke-wisp smoke-1"
+                    d="M210 52 C203 42 216 32 208 20 C203 12 213 4 209 -4"
+                    fill="none"
+                    stroke="rgba(230, 230, 250, 0.68)"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    class="smoke-wisp smoke-2"
+                    d="M210 52 C217 41 205 31 213 18 C218 10 207 2 211 -6"
+                    fill="none"
+                    stroke="rgba(200, 162, 200, 0.55)"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                  />
+                </g>
+              </g>
+            </svg>
+          </button>
+        </div>
+
+        <p id="cake-instruction" class="cake-instruction reveal-on-scroll">
+          Make a wish &amp; tap the candle to blow it out
+        </p>
+
+        <p id="wish-message" class="wish-message" aria-live="polite">
+          May all your wishes come true today and always.
+        </p>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 3: 3D LAVENDER GLASSMORPHISM MEMORY GALLERY (3 CARDS)
+         ======================================================= -->
+    <section id="gallery" class="gallery-section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <p class="section-eyebrow">Cherished Moments</p>
+          <h2 class="section-title">Velvet Memories</h2>
+          <div class="lavender-divider" aria-hidden="true">
+            <span class="divider-line"></span>
+            <span class="divider-diamond"></span>
+            <span class="divider-line"></span>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          <!-- REPLACE PHOTO 1: Uses local pic1.jpeg -->
+          <article class="memory-card tilt-3d reveal-on-scroll" role="button" tabindex="0" aria-label="Open photo 1 in full view">
+            <div class="memory-card-inner">
+              <div class="memory-image-frame">
+                <span class="frame-corner fc-tl" aria-hidden="true"></span>
+                <span class="frame-corner fc-tr" aria-hidden="true"></span>
+                <span class="frame-corner fc-bl" aria-hidden="true"></span>
+                <span class="frame-corner fc-br" aria-hidden="true"></span>
+                <div class="memory-image-wrap">
+                  <img
+                    src="pic1.jpeg"
+                    alt="Cherished memory 1"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+              <p class="memory-caption">Under every twilight sky, my favorite view is always you.</p>
+            </div>
+          </article>
+
+          <!-- REPLACE PHOTO 2: Uses local pic2.jpeg -->
+          <article class="memory-card tilt-3d reveal-on-scroll" role="button" tabindex="0" aria-label="Open photo 2 in full view">
+            <div class="memory-card-inner">
+              <div class="memory-image-frame">
+                <span class="frame-corner fc-tl" aria-hidden="true"></span>
+                <span class="frame-corner fc-tr" aria-hidden="true"></span>
+                <span class="frame-corner fc-bl" aria-hidden="true"></span>
+                <span class="frame-corner fc-br" aria-hidden="true"></span>
+                <div class="memory-image-wrap">
+                  <img
+                    src="pic2.jpeg"
+                    alt="Cherished memory 2"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+              <p class="memory-caption">Your smile lights up my world brighter than a thousand stars.</p>
+            </div>
+          </article>
+
+          <!-- REPLACE PHOTO 3: Uses local pic3.jpeg -->
+          <article class="memory-card tilt-3d reveal-on-scroll" role="button" tabindex="0" aria-label="Open photo 3 in full view">
+            <div class="memory-card-inner">
+              <div class="memory-image-frame">
+                <span class="frame-corner fc-tl" aria-hidden="true"></span>
+                <span class="frame-corner fc-tr" aria-hidden="true"></span>
+                <span class="frame-corner fc-bl" aria-hidden="true"></span>
+                <span class="frame-corner fc-br" aria-hidden="true"></span>
+                <div class="memory-image-wrap">
+                  <img
+                    src="pic3.jpeg"
+                    alt="Cherished memory 3"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+              <p class="memory-caption">Falling in love with your simplicity, over and over again.</p>
+            </div>
+          </article>
+
+          <!-- REPLACE PHOTO 4: Uses local pic4.jpeg -->
+          <article class="memory-card tilt-3d reveal-on-scroll" role="button" tabindex="0" aria-label="Open photo 4 in full view">
+            <div class="memory-card-inner">
+              <div class="memory-image-frame">
+                <span class="frame-corner fc-tl" aria-hidden="true"></span>
+                <span class="frame-corner fc-tr" aria-hidden="true"></span>
+                <span class="frame-corner fc-bl" aria-hidden="true"></span>
+                <span class="frame-corner fc-br" aria-hidden="true"></span>
+                <div class="memory-image-wrap">
+                  <img
+                    src="pic4.jpeg"
+                    alt="Cherished memory 4"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+              <p class="memory-caption">No matter what tomorrow brings, I only want you beside me.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 4: THE VELVET LETTER (HEARTFELT MESSAGE)
+         ======================================================= -->
+    <section id="letter" class="letter-section">
+      <div class="container">
+        <article class="letter-card tilt-3d reveal-on-scroll">
+          <div class="letter-inner-border">
+            <header class="letter-header">
+              <p class="section-eyebrow">For You, Always</p>
+              <h2 class="letter-heading">A Letter From My Heart</h2>
+              <div class="lavender-divider" aria-hidden="true">
+                <span class="divider-line"></span>
+                <span class="divider-diamond"></span>
+                <span class="divider-line"></span>
+              </div>
+            </header>
+
+            <div class="letter-body">
+              <p>
+                I have liked and admired many people in my life, but liking someone doesn’t mean loving them. True love is never planned—it is a feeling that happens unknowingly, and once it happens, there is no feeling in the world more beautiful than this. I fell in love with your simplicity. You are so special to me that even if anyone else ever tried to enter my life, there is simply no room left for anyone else—because my life belongs only to you, and no one can ever take your place.
+              </p>
+              <p>
+                When two people love each other, little arguments happen—sometimes almost every day—yet I always try my best never to do anything that upsets or hurts you. Mera bacha, I know that whenever you get upset with me, it is only because you care for me and want what’s best for me. I also know that you never want to see me in pain and always try your hardest to make me happy. Because of this, my love for you grows stronger every single day. Sometimes you feel like my love might be fading, but the truth is, I am falling deeper in love with you with every passing moment.
+              </p>
+              <p>
+                To me, you are the most wonderful, the sweetest, and the most romantic girl in the world. Nobody else compares to you, and I don’t want anyone else—I only want you. Nobody is perfect; I have my flaws, and you have yours. This world can never be perfect, yet I know one thing for certain: no matter what, I want you at every cost and in every situation.
+              </p>
+              <p>
+                I have never been good at expressing my love openly in front of anyone—whether it’s my parents, my sister, or even you. My deepest feelings often stay locked inside my heart because I never really learned how to express them out loud. But let me tell you one thing: you are the most special person in my life, and the place you hold in my heart will never belong to anyone else. Whenever I used to imagine my future before, my mind would go completely blank—but now, my entire future is filled with you. Whenever I look ahead at my whole life, I only see you standing right beside me through it all. I don't need anyone else in my life except you—only you, jaani, only you. I love you mera bacha, I love you endlessly!
+              </p>
+            </div>
+
+            <footer class="letter-signature-wrap">
+              <p class="letter-signature">— Yours forever, Mehdi</p>
+            </footer>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         FOOTER
+         ======================================================= -->
+    <footer class="site-footer">
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p class="footer-text">Made with love by Mehdi</p>
+    </footer>
+  </main>
+
+  <!-- Full-Screen Velvet Lightbox Modal -->
+  <div id="image-lightbox" class="lightbox-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Full photo preview">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close photo preview">&times;</button>
+    <button id="lightbox-prev" class="lightbox-nav lightbox-prev" type="button" aria-label="Previous photo">&#10094;</button>
+    <button id="lightbox-next" class="lightbox-nav lightbox-next" type="button" aria-label="Next photo">&#10095;</button>
+
+    <div class="lightbox-content">
+      <div class="lightbox-frame">
+        <span class="frame-corner fc-tl" aria-hidden="true"></span>
+        <span class="frame-corner fc-tr" aria-hidden="true"></span>
+        <span class="frame-corner fc-bl" aria-hidden="true"></span>
+        <span class="frame-corner fc-br" aria-hidden="true"></span>
+        <img id="lightbox-img" src="" alt="Full view memory" />
+      </div>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1578 @@
+/* ==========================================================================
+   VELVET CHERRY RED & SOFT LAVENDER — 3D BIRTHDAY WEBSITE
+   Palette:
+     - Deep Velvet Cherry: #1A050D / #2D0816
+     - Rich Cherry Red:    #9E1B32 / #D2042D
+     - Soft Lavender:      #C8A2C8 / #E6E6FA / #9D7CD8
+     - Pearl White:        #FFF8FA
+   ========================================================================== */
+
+:root {
+  --bg-wine-deep: #1A050D;
+  --bg-wine-mid: #2D0816;
+  --cherry-rich: #9E1B32;
+  --cherry-bright: #D2042D;
+  --cherry-dark: #4A0819;
+  --lavender-glow: #9D7CD8;
+  --lavender-soft: #C8A2C8;
+  --lavender-pale: #E6E6FA;
+  --text-pearl: #FFF8FA;
+  --text-soft: rgba(255, 248, 250, 0.84);
+
+  --font-display: 'Cinzel', 'Playfair Display', Georgia, serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script: 'Great Vibes', cursive;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-wine-deep);
+  color: var(--text-pearl);
+  font-size: 16px;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(157, 124, 216, 0.22) 0%, transparent 52%),
+    radial-gradient(ellipse at 82% 72%, rgba(210, 4, 45, 0.18) 0%, transparent 50%),
+    linear-gradient(160deg, var(--bg-wine-deep) 0%, var(--bg-wine-mid) 48%, #15030A 100%);
+  color: var(--text-pearl);
+  line-height: 1.75;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.locked {
+  overflow: hidden;
+}
+
+/* Bokeh Canvas & Ambient Auras */
+#bokeh-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient-aura {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(110px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.aura-lavender {
+  width: 460px;
+  height: 460px;
+  top: -120px;
+  right: -100px;
+  background: rgba(157, 124, 216, 0.2);
+}
+
+.aura-cherry {
+  width: 480px;
+  height: 480px;
+  bottom: -140px;
+  left: -120px;
+  background: rgba(158, 27, 50, 0.24);
+}
+
+/* Celebration Layer (3D Balloons & Sparkles) */
+#celebration-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 40;
+  perspective: 1200px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   FLOATING MUSIC TOGGLE BUTTON (CHERRY RED & LAVENDER 3D)
+   ========================================================================== */
+.music-toggle {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  background: linear-gradient(145deg, rgba(158, 27, 50, 0.85) 0%, rgba(45, 8, 22, 0.92) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(200, 162, 200, 0.6);
+  color: var(--lavender-pale);
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 248, 250, 0.35),
+    0 8px 22px rgba(10, 2, 5, 0.6),
+    0 0 18px rgba(157, 124, 216, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, opacity 0.4s ease;
+}
+
+.music-toggle:hover {
+  transform: translateY(-2px);
+  border-color: var(--lavender-pale);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 248, 250, 0.45),
+    0 12px 26px rgba(10, 2, 5, 0.7),
+    0 0 24px rgba(200, 162, 200, 0.4);
+}
+
+.music-toggle:active {
+  transform: translateY(1px);
+}
+
+.music-toggle.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   SECTION 1: INTERACTIVE ENTRY SCREEN (3D VELVET CURTAIN & SEAL)
+   ========================================================================== */
+.entry-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(157, 124, 216, 0.22) 0%, transparent 55%),
+    radial-gradient(circle at 50% 60%, #3A0A1B 0%, var(--bg-wine-mid) 45%, var(--bg-wine-deep) 100%);
+  perspective: 1200px;
+  transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.1s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.entry-screen.is-opening {
+  opacity: 0;
+  transform: scale(1.04);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.entry-frame {
+  position: relative;
+  width: 100%;
+  max-width: 590px;
+  padding: 3.75rem 2.25rem;
+  border-radius: 18px;
+  background: linear-gradient(155deg, rgba(58, 10, 27, 0.82) 0%, rgba(26, 5, 13, 0.94) 100%);
+  border: 1px solid rgba(200, 162, 200, 0.45);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 248, 250, 0.25),
+    inset 0 0 0 10px rgba(26, 5, 13, 0.55),
+    inset 0 0 0 11px rgba(200, 162, 200, 0.22),
+    0 30px 80px rgba(8, 1, 4, 0.85),
+    0 0 60px rgba(157, 124, 216, 0.2);
+  text-align: center;
+  transform: translateZ(20px);
+}
+
+.entry-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: var(--lavender-soft);
+  border-style: solid;
+}
+
+.corner-tl { top: 14px; left: 14px; border-width: 2px 0 0 2px; }
+.corner-tr { top: 14px; right: 14px; border-width: 2px 2px 0 0; }
+.corner-bl { bottom: 14px; left: 14px; border-width: 0 0 2px 2px; }
+.corner-br { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; }
+
+.entry-kicker {
+  font-size: 0.76rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--lavender-soft);
+  margin-bottom: 0.75rem;
+}
+
+.entry-subtitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3.6vw, 2.05rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--lavender-pale);
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+  margin-bottom: 2.6rem;
+}
+
+/* 3D Raised Glossy Cherry Red & Lavender Wax-Seal Button */
+.wax-seal-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem 2.35rem;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 230, 250, 0.6);
+  background: linear-gradient(165deg, #D2042D 0%, #9E1B32 45%, #5A0B1D 100%);
+  color: var(--text-pearl);
+  cursor: pointer;
+  transform: translateY(0);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 248, 250, 0.48),
+    inset 0 -4px 8px rgba(30, 3, 10, 0.65),
+    0 6px 0 #420614,
+    0 14px 28px rgba(8, 1, 4, 0.75),
+    0 0 34px rgba(157, 124, 216, 0.35);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.25s ease;
+}
+
+.wax-seal-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--lavender-pale);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 248, 250, 0.58),
+    inset 0 -4px 8px rgba(30, 3, 10, 0.65),
+    0 8px 0 #420614,
+    0 20px 38px rgba(8, 1, 4, 0.85),
+    0 0 46px rgba(200, 162, 200, 0.5);
+}
+
+.wax-seal-btn:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 248, 250, 0.35),
+    inset 0 -2px 5px rgba(30, 3, 10, 0.7),
+    0 2px 0 #420614,
+    0 6px 14px rgba(8, 1, 4, 0.75),
+    0 0 24px rgba(200, 162, 200, 0.35);
+}
+
+.wax-seal-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 162, 200, 0.42);
+  animation: sealPulse 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sealPulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.04); opacity: 0.22; }
+}
+
+.wax-seal-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.wax-seal-monogram {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 32% 28%, #FFF8FA 0%, #E6E6FA 38%, #9D7CD8 85%, #6A4C9C 100%);
+  color: #3A0817;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.75),
+    inset 0 -2px 4px rgba(60, 30, 90, 0.45),
+    0 4px 10px rgba(0, 0, 0, 0.45);
+  flex-shrink: 0;
+}
+
+.wax-seal-text {
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 2.5vw, 1.08rem);
+  letter-spacing: 0.04em;
+  color: var(--text-pearl);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.entry-hint {
+  margin-top: 1.9rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: rgba(230, 230, 250, 0.68);
+}
+
+.main-content {
+  opacity: 0;
+  transition: opacity 1s ease 0.25s;
+}
+
+.main-content.is-visible {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   SHARED SECTION TYPOGRAPHY & DIVIDERS
+   ========================================================================== */
+.section-header {
+  text-align: center;
+  margin-bottom: 3.25rem;
+}
+
+.section-eyebrow,
+.hero-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--lavender-soft);
+  margin-bottom: 0.65rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  background: linear-gradient(120deg, #E6E6FA 0%, #C8A2C8 45%, #FFF8FA 75%, #C8A2C8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+}
+
+.lavender-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin: 1.15rem auto 0;
+  max-width: 250px;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200, 162, 200, 0.8), transparent);
+}
+
+.divider-diamond {
+  width: 8px;
+  height: 8px;
+  background: linear-gradient(135deg, var(--lavender-pale), var(--cherry-bright));
+  transform: rotate(45deg);
+  box-shadow: 0 0 12px rgba(200, 162, 200, 0.85);
+}
+
+/* ==========================================================================
+   SECTION 2: HERO SECTION & REALISTIC 3D MULTI-TIER CAKE
+   ========================================================================== */
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5.5rem 0 4.5rem;
+  text-align: center;
+}
+
+.hero-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 6.2vw, 4.4rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: 0.04em;
+  background: linear-gradient(
+    110deg,
+    #C8A2C8 0%,
+    #FFF8FA 26%,
+    #E6E6FA 48%,
+    #F2B5C6 70%,
+    #C8A2C8 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: lavenderShimmer 6s linear infinite;
+  filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.55));
+}
+
+@keyframes lavenderShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+/* 3D Cake Stage */
+.cake-stage {
+  position: relative;
+  margin-top: 2.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1100px;
+}
+
+.cake-ambient-glow {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 162, 200, 0.22) 0%, rgba(210, 4, 45, 0.12) 42%, transparent 72%);
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+.cake-stage.is-blown .cake-ambient-glow {
+  opacity: 0.5;
+}
+
+.cake-3d-button {
+  background: transparent;
+  border: none;
+  padding: 0.5rem 1rem 0;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cake-3d-button:hover {
+  transform: translateY(-4px) scale(1.015);
+}
+
+.cake-3d-button.is-extinguished {
+  cursor: default;
+}
+
+.cake-3d-button.is-extinguished:hover {
+  transform: none;
+}
+
+.realistic-cake-svg {
+  width: clamp(275px, 70vw, 370px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 24px 40px rgba(8, 1, 4, 0.72));
+}
+
+.svg-candle-flame {
+  transform-origin: 210px 51px;
+  animation: svgFlameFlicker 1.55s ease-in-out infinite alternate;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.svg-candle-flame.extinguished {
+  opacity: 0;
+  transform: scale(0.3) translateY(8px);
+  pointer-events: none;
+}
+
+@keyframes svgFlameFlicker {
+  0% { transform: scale(1) rotate(-1.6deg); }
+  35% { transform: scale(1.04, 0.96) rotate(1.6deg); }
+  70% { transform: scale(0.97, 1.05) rotate(-1.2deg); }
+  100% { transform: scale(1.03, 0.98) rotate(1.3deg); }
+}
+
+.svg-flame-reflection {
+  transition: opacity 0.6s ease;
+  animation: reflectionPulse 1.55s ease-in-out infinite alternate;
+}
+
+.svg-flame-reflection.extinguished {
+  opacity: 0;
+  animation: none;
+}
+
+.svg-candle-smoke {
+  opacity: 0;
+}
+
+.svg-candle-smoke.rising {
+  opacity: 1;
+}
+
+.svg-candle-smoke.rising .smoke-1 {
+  animation: svgSmokeRise 2.4s ease-out forwards;
+}
+
+.svg-candle-smoke.rising .smoke-2 {
+  animation: svgSmokeRise 2.7s ease-out 0.2s forwards;
+}
+
+@keyframes svgSmokeRise {
+  0% { opacity: 0; transform: translateY(4px) scale(0.8); }
+  22% { opacity: 0.85; }
+  100% { opacity: 0; transform: translateY(-48px) scale(1.45); }
+}
+
+.cake-3d-scene {
+  position: relative;
+  width: 290px;
+  height: 315px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  transform-style: preserve-3d;
+}
+
+/* 3D Candle */
+.cake-candle-3d {
+  position: relative;
+  z-index: 15;
+  width: 16px;
+  height: 54px;
+  margin-bottom: -8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.candle-body-3d {
+  position: relative;
+  width: 14px;
+  height: 46px;
+  border-radius: 4px 4px 7px 7px / 2px 2px 4px 4px;
+  background: linear-gradient(90deg, #B595D8 0%, #FFF8FA 36%, #E6E6FA 65%, #7C5AA8 100%);
+  box-shadow:
+    inset 0 -3px 6px rgba(60, 20, 70, 0.45),
+    0 4px 10px rgba(0, 0, 0, 0.45);
+}
+
+.candle-body-3d::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    -35deg,
+    transparent,
+    transparent 6px,
+    rgba(158, 27, 50, 0.42) 6px,
+    rgba(158, 27, 50, 0.42) 9px
+  );
+}
+
+.candle-top-3d {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 14px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF8FA 20%, #D8C3EC 100%);
+}
+
+.candle-wick-3d {
+  width: 2px;
+  height: 7px;
+  background: #231118;
+  border-radius: 2px;
+  margin-bottom: -1px;
+  z-index: 2;
+}
+
+/* 3D Candle Flame */
+.candle-flame-3d {
+  position: absolute;
+  top: -32px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 36px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform-origin: bottom center;
+  animation: flameFlicker3D 1.6s ease-in-out infinite alternate;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  z-index: 20;
+}
+
+.candle-flame-3d.extinguished {
+  opacity: 0;
+  transform: translateX(-50%) scale(0.25) translateY(8px);
+}
+
+.flame-halo-3d {
+  position: absolute;
+  bottom: -6px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 224, 150, 0.82) 0%, rgba(255, 160, 120, 0.28) 45%, transparent 72%);
+  pointer-events: none;
+}
+
+.flame-core-3d {
+  position: relative;
+  width: 15px;
+  height: 28px;
+  border-radius: 50% 50% 48% 48% / 65% 65% 35% 35%;
+  background: radial-gradient(circle at 50% 72%, #FFFFFF 0%, #FFE49E 38%, #FF9642 78%, rgba(210, 4, 45, 0.75) 100%);
+  box-shadow: 0 0 18px rgba(255, 210, 120, 0.95), 0 0 34px rgba(255, 140, 80, 0.65);
+}
+
+@keyframes flameFlicker3D {
+  0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+  40% { transform: translateX(-50%) scale(1.05, 0.96) rotate(2deg); }
+  75% { transform: translateX(-50%) scale(0.97, 1.05) rotate(-1.5deg); }
+  100% { transform: translateX(-50%) scale(1.03, 0.99) rotate(1.5deg); }
+}
+
+/* Rising Smoke Puffs */
+.candle-smoke-3d {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 50px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.candle-smoke-3d.rising {
+  opacity: 1;
+}
+
+.smoke-puff {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(230, 230, 250, 0.65) 0%, rgba(200, 162, 200, 0.25) 55%, transparent 80%);
+  filter: blur(2px);
+}
+
+.candle-smoke-3d.rising .smoke-1 { animation: smokePuffLeft 2.2s ease-out forwards; }
+.candle-smoke-3d.rising .smoke-2 { animation: smokePuffRight 2.5s ease-out 0.18s forwards; }
+.candle-smoke-3d.rising .smoke-3 { animation: smokePuffLeft 2.8s ease-out 0.35s forwards; }
+
+@keyframes smokePuffLeft {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(0.6); }
+  22% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate(-95%, -55px) scale(2.4); }
+}
+
+@keyframes smokePuffRight {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(0.6); }
+  22% { opacity: 0.78; }
+  100% { opacity: 0; transform: translate(-10%, -62px) scale(2.6); }
+}
+
+/* 3D Cake Tiers (Realistic Cylindrical Shading) */
+.cake-tier {
+  position: relative;
+  border-radius: 50% / 16px;
+}
+
+.tier-top-face {
+  position: absolute;
+  top: -12px;
+  left: 0;
+  width: 100%;
+  height: 26px;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+/* Top Tier: Soft Lavender Velvet Cream */
+.tier-top {
+  width: 132px;
+  height: 58px;
+  z-index: 10;
+  margin-bottom: -14px;
+  background: linear-gradient(90deg, #7454A3 0%, #D8C3EC 28%, #E6E6FA 48%, #B291D6 74%, #5C3E86 100%);
+  box-shadow:
+    inset 0 -8px 14px rgba(40, 12, 55, 0.45),
+    0 10px 18px rgba(18, 2, 10, 0.55);
+}
+
+.tier-top .tier-top-face {
+  background: radial-gradient(ellipse at 45% 42%, #FFF8FA 0%, #E6E6FA 42%, #B695DA 85%, #8462B5 100%);
+  box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.65);
+}
+
+/* Dynamic warm candle light reflection on top frosting */
+.flame-reflection {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 78px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 215, 130, 0.65) 0%, rgba(255, 165, 110, 0.2) 55%, transparent 80%);
+  transition: opacity 0.6s ease;
+  animation: reflectionPulse 1.6s ease-in-out infinite alternate;
+}
+
+.flame-reflection.extinguished {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes reflectionPulse {
+  0% { opacity: 0.72; transform: translate(-50%, -50%) scale(0.96); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+}
+
+/* Middle Tier: Rich Cherry Red Velvet */
+.tier-middle {
+  width: 192px;
+  height: 66px;
+  z-index: 8;
+  margin-bottom: -15px;
+  background: linear-gradient(90deg, #5C0A1C 0%, #C9183B 26%, #E0244A 46%, #9E1B32 76%, #450614 100%);
+  box-shadow:
+    inset 0 -10px 16px rgba(28, 2, 10, 0.55),
+    0 12px 22px rgba(12, 1, 6, 0.6);
+}
+
+.tier-middle .tier-top-face {
+  background: radial-gradient(ellipse at 45% 45%, #E8385B 0%, #9E1B32 62%, #59091A 100%);
+  box-shadow: inset 0 2px 4px rgba(255, 200, 215, 0.35);
+}
+
+/* Bottom Tier: Deep Velvet Cherry Wine */
+.tier-bottom {
+  width: 248px;
+  height: 74px;
+  z-index: 6;
+  margin-bottom: -14px;
+  background: linear-gradient(90deg, #360512 0%, #8A142D 28%, #A31B38 48%, #6B0E23 76%, #29030D 100%);
+  box-shadow:
+    inset 0 -12px 18px rgba(15, 1, 5, 0.65),
+    0 14px 24px rgba(8, 1, 4, 0.7);
+}
+
+.tier-bottom .tier-top-face {
+  background: radial-gradient(ellipse at 45% 45%, #B81F3E 0%, #6D0F24 65%, #3B0613 100%);
+  box-shadow: inset 0 2px 4px rgba(255, 190, 210, 0.25);
+}
+
+/* Glossy Cherry-Red Frosting Drips */
+.cherry-drips {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  padding: 0 6px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.drip {
+  display: block;
+  width: 12px;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(180deg, #D2042D 0%, #9E1B32 65%, #5C081A 100%);
+  box-shadow:
+    inset -2px 0 3px rgba(255, 200, 215, 0.35),
+    0 3px 5px rgba(20, 2, 8, 0.45);
+}
+
+.drips-middle .drip {
+  background: linear-gradient(180deg, #E6E6FA 0%, #C8A2C8 60%, #8A65AE 100%);
+}
+
+.drip.d1 { height: 18px; }
+.drip.d2 { height: 28px; }
+.drip.d3 { height: 15px; }
+.drip.d4 { height: 32px; }
+.drip.d5 { height: 22px; }
+.drip.d6 { height: 26px; }
+.drip.d7 { height: 17px; }
+
+/* Lavender Cream Piping Pearls */
+.piping-pearls {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 94%;
+  display: flex;
+  justify-content: space-between;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.piping-pearls span {
+  width: 12px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFF8FA 0%, #E6E6FA 48%, #9D7CD8 100%);
+  box-shadow: 0 2px 4px rgba(15, 2, 8, 0.55);
+}
+
+/* 3D Pedestal Cake Stand */
+.cake-stand-3d {
+  position: relative;
+  width: 284px;
+  height: 62px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 3;
+}
+
+.stand-plate-top {
+  width: 284px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 45% 42%, #FFF8FA 0%, #E6E6FA 38%, #A584CC 78%, #62468E 100%);
+  box-shadow:
+    inset 0 2px 5px rgba(255, 255, 255, 0.75),
+    0 5px 0 #52397A,
+    0 12px 24px rgba(8, 1, 4, 0.75);
+  z-index: 3;
+}
+
+.stand-stem {
+  width: 44px;
+  height: 24px;
+  margin-top: -6px;
+  background: linear-gradient(90deg, #543B7B 0%, #D8C3EC 35%, #FFF8FA 50%, #9D7CD8 78%, #47306B 100%);
+  clip-path: polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%);
+  z-index: 2;
+}
+
+.stand-base {
+  width: 136px;
+  height: 18px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 45% 38%, #FFF8FA 0%, #C8A2C8 55%, #5A3F84 100%);
+  box-shadow: 0 4px 0 #3D285D, 0 10px 20px rgba(0, 0, 0, 0.7);
+  z-index: 1;
+}
+
+.stand-floor-shadow {
+  position: absolute;
+  bottom: -10px;
+  width: 230px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.72) 0%, transparent 72%);
+  z-index: 0;
+}
+
+.cake-instruction {
+  margin-top: 1.75rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.98rem, 2.5vw, 1.14rem);
+  color: var(--lavender-pale);
+  letter-spacing: 0.03em;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.cake-instruction.is-hidden {
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+}
+
+.wish-message {
+  margin-top: 0.5rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.12rem, 2.8vw, 1.42rem);
+  color: var(--lavender-pale);
+  letter-spacing: 0.03em;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 1s ease 0.25s, transform 1s ease 0.25s;
+  text-shadow: 0 0 24px rgba(200, 162, 200, 0.55);
+}
+
+.wish-message.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   3D GLOSSY BALLOONS (CHERRY RED, DEEP BURGUNDY, METALLIC LAVENDER)
+   ========================================================================== */
+.luxury-balloon {
+  position: absolute;
+  bottom: -180px;
+  border-radius: 50% 50% 48% 48% / 43% 43% 57% 57%;
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow:
+    inset -14px -18px 28px rgba(18, 2, 10, 0.6),
+    inset 10px 12px 22px rgba(255, 248, 250, 0.28),
+    0 16px 32px rgba(8, 1, 4, 0.5);
+  animation: balloonFloatUp var(--float-duration, 11s) cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  will-change: transform, opacity;
+  transition: transform 0.16s ease-out, opacity 0.16s ease-out;
+}
+
+.luxury-balloon.is-popping {
+  pointer-events: none;
+  animation: none !important;
+  transform: scale(1.45) !important;
+  opacity: 0 !important;
+}
+
+/* Expanding Pop Shockwave Ring */
+.balloon-pop-ring {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 248, 250, 0.85);
+  box-shadow: 0 0 16px rgba(200, 162, 200, 0.75);
+  pointer-events: none;
+  animation: popRingExpand 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes popRingExpand {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(4.2);
+    opacity: 0;
+  }
+}
+
+/* Colorful Little Confetti Wrappers */
+.confetti-wrapper {
+  position: fixed;
+  width: var(--w, 10px);
+  height: var(--h, 6px);
+  border-radius: 2px;
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  animation: wrapperBurst var(--burst-dur, 1.35s) cubic-bezier(0.15, 0.8, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes wrapperBurst {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(0.7);
+  }
+  25% {
+    opacity: 1;
+    transform: translate3d(var(--tx-mid, 30px), var(--ty-mid, -40px), 20px) rotateX(180deg) rotateY(120deg) rotateZ(var(--rot, 140deg)) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx-end, 55px), var(--ty-end, 110px), -10px) rotateX(520deg) rotateY(360deg) rotateZ(var(--rot-end, 380deg)) scale(0.85);
+  }
+}
+
+/* 3D Specular Highlight */
+.luxury-balloon::before {
+  content: "";
+  position: absolute;
+  top: 13%;
+  left: 17%;
+  width: 26%;
+  height: 36%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0) 75%);
+  transform: rotate(-24deg);
+}
+
+/* Balloon Knot */
+.luxury-balloon::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 11px;
+  height: 9px;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  background: inherit;
+}
+
+.balloon-string-svg {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 82px;
+  overflow: visible;
+  transform-origin: top center;
+  animation: stringSway 3.4s ease-in-out infinite alternate;
+}
+
+.balloon-cherry {
+  background: radial-gradient(circle at 34% 28%, #FF5C7C 0%, #D2042D 38%, #7A0920 82%, #3D0310 100%);
+  border: 1px solid rgba(255, 190, 205, 0.35);
+}
+
+.balloon-burgundy {
+  background: radial-gradient(circle at 34% 28%, #B8294B 0%, #6E0D25 45%, #380412 85%, #1E0209 100%);
+  border: 1px solid rgba(200, 162, 200, 0.32);
+}
+
+.balloon-lavender {
+  background: radial-gradient(circle at 34% 28%, #FFF8FA 0%, #E6E6FA 32%, #B492D8 68%, #6D4B9B 100%);
+  border: 1px solid rgba(255, 248, 250, 0.55);
+}
+
+@keyframes balloonFloatUp {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 0.96; }
+  50% {
+    transform: translateY(-60vh) translateX(var(--sway-mid, 24px)) rotate(var(--tilt-mid, 4deg));
+    opacity: 0.96;
+  }
+  100% {
+    transform: translateY(-132vh) translateX(var(--sway-end, -20px)) rotate(var(--tilt-end, -4deg));
+    opacity: 0;
+  }
+}
+
+@keyframes stringSway {
+  0% { transform: translateX(-50%) rotate(-5deg); }
+  100% { transform: translateX(-50%) rotate(5deg); }
+}
+
+.petal-sparkle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF8FA 0%, #C8A2C8 60%, transparent 100%);
+  box-shadow: 0 0 12px rgba(230, 230, 250, 0.85);
+  animation: sparkleRise var(--sparkle-duration, 4.5s) ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes sparkleRise {
+  0% { opacity: 0; transform: translateY(0) scale(0.4); }
+  20% { opacity: 1; transform: translateY(-18vh) scale(1.1); }
+  100% { opacity: 0; transform: translateY(-85vh) scale(0.3); }
+}
+
+/* ==========================================================================
+   SECTION 3: 3D LAVENDER GLASSMORPHISM MEMORY GALLERY (2x2 GRID)
+   ========================================================================== */
+.gallery-section {
+  padding: 5.5rem 0;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.1rem;
+  max-width: 920px;
+  margin: 0 auto;
+  perspective: 1100px;
+}
+
+.tilt-3d {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.memory-card {
+  cursor: pointer;
+  background: linear-gradient(150deg, rgba(157, 124, 216, 0.16) 0%, rgba(45, 8, 22, 0.72) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(200, 162, 200, 0.52);
+  border-radius: 18px;
+  padding: 1.05rem 1.05rem 1.45rem;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 248, 250, 0.25),
+    0 18px 40px rgba(8, 1, 4, 0.58),
+    0 0 26px rgba(157, 124, 216, 0.14);
+}
+
+.memory-card:hover,
+.memory-card:focus-visible {
+  outline: none;
+  border-color: var(--lavender-pale);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 248, 250, 0.35),
+    0 26px 52px rgba(8, 1, 4, 0.72),
+    0 0 38px rgba(200, 162, 200, 0.34);
+}
+
+.memory-card-inner {
+  transform: translateZ(18px);
+}
+
+/* Theme-Matched Ornate Velvet Cherry & Lavender Frame */
+.memory-image-frame {
+  position: relative;
+  padding: 8px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(200, 162, 200, 0.38) 0%, rgba(158, 27, 50, 0.48) 50%, rgba(230, 230, 250, 0.35) 100%);
+  border: 1px solid rgba(230, 230, 250, 0.45);
+  box-shadow:
+    inset 0 0 10px rgba(26, 5, 13, 0.75),
+    0 10px 24px rgba(8, 1, 4, 0.55);
+}
+
+.frame-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: var(--lavender-pale);
+  border-style: solid;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(200, 162, 200, 0.75));
+}
+
+.fc-tl { top: 3px; left: 3px; border-width: 2px 0 0 2px; border-top-left-radius: 6px; }
+.fc-tr { top: 3px; right: 3px; border-width: 2px 2px 0 0; border-top-right-radius: 6px; }
+.fc-bl { bottom: 3px; left: 3px; border-width: 0 0 2px 2px; border-bottom-left-radius: 6px; }
+.fc-br { bottom: 3px; right: 3px; border-width: 0 2px 2px 0; border-bottom-right-radius: 6px; }
+
+.memory-image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 248, 250, 0.28);
+  background: linear-gradient(135deg, #2D0816, #1A050D);
+}
+
+.memory-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+  filter: brightness(0.94) contrast(1.04);
+}
+
+.memory-card:hover .memory-image-wrap img {
+  transform: scale(1.05);
+  filter: brightness(1.02) contrast(1.06);
+}
+
+.memory-caption {
+  margin-top: 1.05rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--text-pearl);
+  text-align: center;
+  padding: 0 0.35rem;
+}
+
+/* ==========================================================================
+   SECTION 4: THE VELVET LETTER (3D ELEVATED CARD)
+   ========================================================================== */
+.letter-section {
+  padding: 5.5rem 0 6.5rem;
+  perspective: 1200px;
+}
+
+.letter-card {
+  max-width: 830px;
+  margin: 0 auto;
+  padding: 10px;
+  background: linear-gradient(155deg, rgba(64, 12, 31, 0.92) 0%, rgba(26, 5, 13, 0.97) 100%);
+  border: 1px solid rgba(200, 162, 200, 0.62);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 248, 250, 0.25),
+    0 28px 70px rgba(8, 1, 4, 0.78),
+    0 0 48px rgba(157, 124, 216, 0.2);
+}
+
+.letter-inner-border {
+  border: 1px solid rgba(230, 230, 250, 0.38);
+  border-radius: 12px;
+  padding: clamp(2rem, 5vw, 3.75rem) clamp(1.35rem, 5vw, 3.5rem);
+  transform: translateZ(14px);
+}
+
+.letter-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.letter-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.55rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: linear-gradient(120deg, #E6E6FA 0%, #C8A2C8 50%, #FFF8FA 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.letter-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  font-family: var(--font-body);
+  font-size: clamp(0.96rem, 2.1vw, 1.05rem);
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--text-pearl);
+  letter-spacing: 0.01em;
+}
+
+.letter-signature-wrap {
+  margin-top: 2.75rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.letter-signature {
+  font-family: var(--font-script);
+  font-size: clamp(2.05rem, 4.5vw, 2.75rem);
+  line-height: 1.2;
+  background: linear-gradient(120deg, #FFF8FA 0%, #E6E6FA 48%, #C8A2C8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 12px rgba(200, 162, 200, 0.32));
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.site-footer {
+  padding: 0 1.5rem 3rem;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.footer-divider {
+  max-width: 320px;
+  height: 1px;
+  margin: 0 auto 1.75rem;
+  background: linear-gradient(90deg, transparent, rgba(200, 162, 200, 0.65), transparent);
+}
+
+.footer-text {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  color: var(--lavender-pale);
+  opacity: 0.88;
+}
+
+/* ==========================================================================
+   FULL-SCREEN VELVET LIGHTBOX MODAL
+   ========================================================================== */
+.lightbox-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: radial-gradient(circle at 50% 45%, rgba(45, 8, 22, 0.94) 0%, rgba(18, 3, 9, 0.97) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.lightbox-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 92vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: scale(0.94);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lightbox-modal.is-open .lightbox-content {
+  transform: scale(1);
+}
+
+.lightbox-frame {
+  position: relative;
+  padding: 12px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(200, 162, 200, 0.42) 0%, rgba(158, 27, 50, 0.55) 50%, rgba(230, 230, 250, 0.38) 100%);
+  border: 1px solid rgba(230, 230, 250, 0.58);
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.85),
+    0 0 46px rgba(157, 124, 216, 0.28);
+}
+
+.lightbox-frame img {
+  display: block;
+  max-width: 82vw;
+  max-height: 74vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 248, 250, 0.35);
+}
+
+.lightbox-caption {
+  margin-top: 1.15rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1rem, 2.4vw, 1.2rem);
+  color: var(--lavender-pale);
+  text-align: center;
+  max-width: 640px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.5rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 162, 200, 0.55);
+  background: rgba(45, 8, 22, 0.82);
+  color: var(--text-pearl);
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.lightbox-close:hover {
+  transform: scale(1.08);
+  border-color: var(--lavender-pale);
+  background: rgba(158, 27, 50, 0.9);
+}
+
+.lightbox-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 162, 200, 0.5);
+  background: rgba(45, 8, 22, 0.76);
+  color: var(--lavender-pale);
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.lightbox-nav:hover {
+  transform: translateY(-50%) scale(1.08);
+  border-color: var(--lavender-pale);
+  background: rgba(158, 27, 50, 0.9);
+}
+
+.lightbox-prev { left: 1.25rem; }
+.lightbox-next { right: 1.25rem; }
+
+/* ==========================================================================
+   SCROLL REVEAL ANIMATIONS (IntersectionObserver)
+   ========================================================================== */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   3D TEXT POP-OUT EFFECT ON HOVER (ALL TEXT ELEMENTS)
+   ========================================================================== */
+.entry-kicker,
+.entry-subtitle,
+.entry-hint,
+.hero-eyebrow,
+.hero-title,
+.cake-instruction,
+.wish-message,
+.section-eyebrow,
+.section-title,
+.memory-caption,
+.letter-heading,
+.letter-body p,
+.letter-signature,
+.footer-text,
+.lightbox-caption {
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    text-shadow 0.32s ease,
+    filter 0.32s ease,
+    opacity 0.6s ease;
+  transform-style: preserve-3d;
+  cursor: default;
+}
+
+/* Solid-color text 3D pop + layered depth shadow */
+.entry-kicker:hover,
+.entry-subtitle:hover,
+.entry-hint:hover,
+.hero-eyebrow.is-revealed:hover,
+.cake-instruction.is-revealed:hover,
+.wish-message.is-visible:hover,
+.section-eyebrow:hover,
+.memory-caption:hover,
+.footer-text:hover,
+.lightbox-caption:hover {
+  transform: perspective(750px) translate3d(0, -4px, 30px) scale(1.045);
+  text-shadow:
+    0 2px 0 rgba(74, 8, 25, 0.75),
+    0 4px 0 rgba(45, 8, 22, 0.65),
+    0 10px 22px rgba(8, 1, 4, 0.85),
+    0 0 18px rgba(200, 162, 200, 0.6);
+}
+
+/* Letter paragraphs: smooth readable 3D lift */
+.letter-body p:hover {
+  transform: perspective(850px) translate3d(0, -3px, 24px) scale(1.018);
+  text-shadow:
+    0 1px 0 rgba(74, 8, 25, 0.6),
+    0 8px 18px rgba(8, 1, 4, 0.8),
+    0 0 14px rgba(200, 162, 200, 0.38);
+}
+
+/* Gradient-clipped headings & signature: crisp 3D drop-shadow pop */
+.hero-title.is-revealed:hover,
+.section-title:hover,
+.letter-heading:hover,
+.letter-signature:hover {
+  transform: perspective(750px) translate3d(0, -5px, 36px) scale(1.04);
+  filter:
+    drop-shadow(0 3px 0 rgba(74, 8, 25, 0.8))
+    drop-shadow(0 12px 24px rgba(8, 1, 4, 0.85))
+    drop-shadow(0 0 22px rgba(200, 162, 200, 0.65));
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 640px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+    margin: 0 auto;
+    gap: 1.75rem;
+  }
+}
+
+@media (max-width: 620px) {
+  .entry-frame {
+    padding: 2.75rem 1.35rem;
+  }
+
+  .wax-seal-btn {
+    padding: 1rem 1.4rem;
+  }
+
+  .hero-section {
+    padding: 4.75rem 0 3.5rem;
+  }
+
+  .gallery-section,
+  .letter-section {
+    padding: 4rem 0;
+  }
+
+  .music-toggle {
+    top: 0.9rem;
+    right: 0.9rem;
+    padding: 0.5rem 0.85rem;
+  }
+
+  .music-label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-title,
+  .candle-flame-3d,
+  .wax-seal-ring { animation: none; }
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
