@@ -84,190 +84,9 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. WARM SOLO ROMANTIC VIOLIN SYNTHESIZER (WEB AUDIO API)
+     2. BACKGROUND SONG PLAYER (MP3 AUDIO) & ENTRY SCREEN
      ------------------------------------------------------------------------ */
-  class RomanticViolinPlayer {
-    constructor() {
-      this.ctx = null;
-      this.masterGain = null;
-      this.bodyFilter = null;
-      this.warmLowPass = null;
-      this.isPlaying = false;
-      this.isMuted = false;
-      this.stepIndex = 0;
-      this.timeoutId = null;
-      this.targetVolume = 0.28;
-
-      // Expressive lyrical solo violin melody (note frequency in Hz, duration in ms)
-      this.melody = [
-        // Phrase 1 (tender ascending sigh)
-        { freq: 440.0, dur: 1100 },  // A4
-        { freq: 523.25, dur: 850 },  // C5
-        { freq: 659.25, dur: 1500 }, // E5
-        { freq: 587.33, dur: 800 },  // D5
-        { freq: 523.25, dur: 1350 }, // C5
-        // Phrase 2 (warm romantic answer)
-        { freq: 493.88, dur: 900 },  // B4
-        { freq: 523.25, dur: 850 },  // C5
-        { freq: 587.33, dur: 1450 }, // D5
-        { freq: 440.0, dur: 1250 },  // A4
-        // Phrase 3 (soaring emotion)
-        { freq: 523.25, dur: 900 },  // C5
-        { freq: 659.25, dur: 950 },  // E5
-        { freq: 783.99, dur: 1550 }, // G5
-        { freq: 698.46, dur: 900 },  // F5
-        { freq: 659.25, dur: 1400 }, // E5
-        // Phrase 4 (gentle resolution)
-        { freq: 587.33, dur: 950 },  // D5
-        { freq: 523.25, dur: 900 },  // C5
-        { freq: 493.88, dur: 1100 }, // B4
-        { freq: 440.0, dur: 1850 },  // A4
-      ];
-    }
-
-    init() {
-      if (this.ctx) return;
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-
-      this.ctx = new AudioCtx();
-      this.masterGain = this.ctx.createGain();
-      this.masterGain.gain.setValueAtTime(0.0001, this.ctx.currentTime);
-
-      // Violin wooden body resonance (peaking filter around 440Hz)
-      this.bodyFilter = this.ctx.createBiquadFilter();
-      this.bodyFilter.type = 'peaking';
-      this.bodyFilter.frequency.setValueAtTime(440, this.ctx.currentTime);
-      this.bodyFilter.Q.setValueAtTime(1.4, this.ctx.currentTime);
-      this.bodyFilter.gain.setValueAtTime(4.5, this.ctx.currentTime);
-
-      // Warm mellow low-pass to remove harsh high harmonics
-      this.warmLowPass = this.ctx.createBiquadFilter();
-      this.warmLowPass.type = 'lowpass';
-      this.warmLowPass.frequency.setValueAtTime(1750, this.ctx.currentTime);
-      this.warmLowPass.Q.setValueAtTime(0.85, this.ctx.currentTime);
-
-      // Soft concert-hall reverb delay
-      const delay = this.ctx.createDelay(1.0);
-      delay.delayTime.setValueAtTime(0.32, this.ctx.currentTime);
-      const feedback = this.ctx.createGain();
-      feedback.gain.setValueAtTime(0.32, this.ctx.currentTime);
-      const wetGain = this.ctx.createGain();
-      wetGain.gain.setValueAtTime(0.28, this.ctx.currentTime);
-
-      this.bodyFilter.connect(this.warmLowPass);
-      this.warmLowPass.connect(this.masterGain);
-
-      this.warmLowPass.connect(delay);
-      delay.connect(feedback);
-      feedback.connect(delay);
-      delay.connect(wetGain);
-      wetGain.connect(this.masterGain);
-
-      this.masterGain.connect(this.ctx.destination);
-    }
-
-    playViolinNote(freq, durationMs) {
-      if (!this.ctx || !this.bodyFilter) return;
-      const now = this.ctx.currentTime;
-      const durSec = durationMs / 1000;
-
-      // Bowed string blend: sawtooth + warm triangle
-      const oscSaw = this.ctx.createOscillator();
-      const oscTri = this.ctx.createOscillator();
-      oscSaw.type = 'sawtooth';
-      oscTri.type = 'triangle';
-      oscSaw.frequency.setValueAtTime(freq, now);
-      oscTri.frequency.setValueAtTime(freq, now);
-
-      // Gentle expressive vibrato LFO (~5.3 Hz)
-      const vibratoOsc = this.ctx.createOscillator();
-      const vibratoDepth = this.ctx.createGain();
-      vibratoOsc.type = 'sine';
-      vibratoOsc.frequency.setValueAtTime(5.3, now);
-
-      // Swell vibrato in gently after the bow attack
-      const vibratoCents = freq * 0.0075;
-      vibratoDepth.gain.setValueAtTime(0, now);
-      vibratoDepth.gain.linearRampToValueAtTime(vibratoCents, now + 0.35);
-
-      vibratoOsc.connect(vibratoDepth);
-      vibratoDepth.connect(oscSaw.frequency);
-      vibratoDepth.connect(oscTri.frequency);
-
-      // Mix oscillators
-      const sawGain = this.ctx.createGain();
-      const triGain = this.ctx.createGain();
-      sawGain.gain.setValueAtTime(0.45, now);
-      triGain.gain.setValueAtTime(0.55, now);
-
-      // Expressive bow envelope (slow attack, sustained swell, smooth release)
-      const env = this.ctx.createGain();
-      env.gain.setValueAtTime(0.0001, now);
-      env.gain.linearRampToValueAtTime(0.22, now + 0.24);
-      env.gain.linearRampToValueAtTime(0.18, now + Math.max(0.3, durSec - 0.28));
-      env.gain.exponentialRampToValueAtTime(0.0001, now + durSec + 0.18);
-
-      oscSaw.connect(sawGain);
-      oscTri.connect(triGain);
-      sawGain.connect(env);
-      triGain.connect(env);
-      env.connect(this.bodyFilter);
-
-      oscSaw.start(now);
-      oscTri.start(now);
-      vibratoOsc.start(now);
-
-      const stopTime = now + durSec + 0.22;
-      oscSaw.stop(stopTime);
-      oscTri.stop(stopTime);
-      vibratoOsc.stop(stopTime);
-    }
-
-    scheduleNext() {
-      if (!this.isPlaying) return;
-      const note = this.melody[this.stepIndex % this.melody.length];
-      this.playViolinNote(note.freq, note.dur);
-      this.stepIndex += 1;
-
-      // Slight legato overlap (92% of note duration)
-      this.timeoutId = window.setTimeout(() => this.scheduleNext(), note.dur * 0.92);
-    }
-
-    start() {
-      this.init();
-      if (!this.ctx) return;
-
-      if (this.ctx.state === 'suspended') {
-        this.ctx.resume();
-      }
-      if (this.isPlaying) return;
-      this.isPlaying = true;
-
-      const now = this.ctx.currentTime;
-      this.masterGain.gain.cancelScheduledValues(now);
-      this.masterGain.gain.setValueAtTime(0.0001, now);
-      this.masterGain.gain.linearRampToValueAtTime(this.isMuted ? 0.0001 : this.targetVolume, now + 1.2);
-
-      this.scheduleNext();
-    }
-
-    toggleMute() {
-      if (!this.ctx || !this.masterGain) return this.isMuted;
-      this.isMuted = !this.isMuted;
-      const now = this.ctx.currentTime;
-      this.masterGain.gain.cancelScheduledValues(now);
-      this.masterGain.gain.setValueAtTime(this.masterGain.gain.value, now);
-      this.masterGain.gain.linearRampToValueAtTime(this.isMuted ? 0.0001 : this.targetVolume, now + 0.35);
-      return this.isMuted;
-    }
-  }
-
-  const violinPlayer = new RomanticViolinPlayer();
-
-  /* ------------------------------------------------------------------------
-     3. ENTRY SCREEN & MUSIC TOGGLE
-     ------------------------------------------------------------------------ */
+  const bgAudio = document.getElementById('bg-audio');
   const entryScreen = document.getElementById('entry-screen');
   const openBtn = document.getElementById('open-surprise-btn');
   const mainContent = document.getElementById('main-content');
@@ -275,13 +94,46 @@
   const iconUnmuted = musicToggle ? musicToggle.querySelector('.music-icon-unmuted') : null;
   const iconMuted = musicToggle ? musicToggle.querySelector('.music-icon-muted') : null;
   const musicLabel = musicToggle ? musicToggle.querySelector('.music-label') : null;
+  let isMusicMuted = false;
 
   document.body.classList.add('locked');
   document.body.classList.add('awaiting-wish');
 
+  const SONG_START_SECONDS = 10;
+
+  function seekToSongStart() {
+    if (!bgAudio) return;
+    if (bgAudio.readyState >= 1) {
+      if (bgAudio.currentTime < SONG_START_SECONDS) {
+        bgAudio.currentTime = SONG_START_SECONDS;
+      }
+    } else {
+      bgAudio.addEventListener(
+        'loadedmetadata',
+        () => {
+          bgAudio.currentTime = SONG_START_SECONDS;
+        },
+        { once: true }
+      );
+    }
+  }
+
+  if (bgAudio) {
+    bgAudio.addEventListener('timeupdate', () => {
+      if (bgAudio.currentTime < SONG_START_SECONDS) {
+        bgAudio.currentTime = SONG_START_SECONDS;
+      }
+    });
+  }
+
   if (openBtn && entryScreen && mainContent) {
     openBtn.addEventListener('click', () => {
-      violinPlayer.start();
+      if (bgAudio) {
+        bgAudio.volume = 0.75;
+        bgAudio.muted = false;
+        seekToSongStart();
+        bgAudio.play().catch(() => {});
+      }
 
       entryScreen.classList.add('is-opening');
       document.body.classList.remove('locked');
@@ -302,11 +154,21 @@
 
   if (musicToggle) {
     musicToggle.addEventListener('click', () => {
-      const muted = violinPlayer.toggleMute();
-      if (iconUnmuted) iconUnmuted.style.display = muted ? 'none' : 'inline-flex';
-      if (iconMuted) iconMuted.style.display = muted ? 'inline-flex' : 'none';
-      if (musicLabel) musicLabel.textContent = muted ? 'Muted' : 'Violin On';
-      musicToggle.setAttribute('aria-label', muted ? 'Unmute background music' : 'Mute background music');
+      isMusicMuted = !isMusicMuted;
+
+      if (bgAudio) {
+        bgAudio.muted = isMusicMuted;
+        if (isMusicMuted) {
+          bgAudio.pause();
+        } else {
+          bgAudio.play().catch(() => {});
+        }
+      }
+
+      if (iconUnmuted) iconUnmuted.style.display = isMusicMuted ? 'none' : 'inline-flex';
+      if (iconMuted) iconMuted.style.display = isMusicMuted ? 'inline-flex' : 'none';
+      if (musicLabel) musicLabel.textContent = isMusicMuted ? 'Muted' : 'Music On';
+      musicToggle.setAttribute('aria-label', isMusicMuted ? 'Unmute background music' : 'Mute background music');
     });
   }
 
@@ -324,18 +186,20 @@
   const celebrationLayer = document.getElementById('celebration-layer');
   let candleBlown = false;
 
-  function playBalloonPopSound() {
-    if (violinPlayer.isMuted) return;
-    const audioCtx = violinPlayer.ctx || (() => {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      return AudioCtx ? new AudioCtx() : null;
-    })();
-    if (!audioCtx) return;
-    if (audioCtx.state === 'suspended') audioCtx.resume();
+  let popAudioCtx = null;
 
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
+  function playBalloonPopSound() {
+    if (isMusicMuted) return;
+    if (!popAudioCtx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      popAudioCtx = AudioCtx ? new AudioCtx() : null;
+    }
+    if (!popAudioCtx) return;
+    if (popAudioCtx.state === 'suspended') popAudioCtx.resume();
+
+    const now = popAudioCtx.currentTime;
+    const osc = popAudioCtx.createOscillator();
+    const gain = popAudioCtx.createGain();
 
     osc.type = 'sine';
     osc.frequency.setValueAtTime(340, now);
@@ -345,7 +209,7 @@
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
 
     osc.connect(gain);
-    gain.connect(audioCtx.destination);
+    gain.connect(popAudioCtx.destination);
 
     osc.start(now);
     osc.stop(now + 0.1);
@@ -676,4 +540,33 @@
     if (e.key === 'ArrowLeft') showLightboxImage(currentIndex - 1);
     if (e.key === 'ArrowRight') showLightboxImage(currentIndex + 1);
   });
+
+  /* ------------------------------------------------------------------------
+     8. 3D FALLING ROSE PETALS ACROSS THE WHOLE WEBSITE
+     ------------------------------------------------------------------------ */
+  const rosePetalsLayer = document.getElementById('rose-petals-layer');
+  if (rosePetalsLayer && !prefersReducedMotion) {
+    const petalClasses = ['', 'petal-deep-cherry', 'petal-lavender-rose'];
+    const totalPetals = 18;
+
+    for (let i = 0; i < totalPetals; i += 1) {
+      const petal = document.createElement('span');
+      const variant = petalClasses[i % petalClasses.length];
+      const size = 13 + Math.random() * 11; // 13px - 24px
+      const duration = 9 + Math.random() * 6; // 9s - 15s
+      const delay = -(Math.random() * 14); // negative delay so petals are already gently falling
+      const swayX = `${(Math.random() - 0.5) * 110}px`;
+      const swayEnd = `${(Math.random() - 0.5) * 130}px`;
+
+      petal.className = `falling-rose-petal ${variant}`.trim();
+      petal.style.left = `${Math.random() * 98}%`;
+      petal.style.setProperty('--petal-size', `${size.toFixed(1)}px`);
+      petal.style.setProperty('--fall-dur', `${duration.toFixed(2)}s`);
+      petal.style.setProperty('--fall-delay', `${delay.toFixed(2)}s`);
+      petal.style.setProperty('--sway-x', swayX);
+      petal.style.setProperty('--sway-end', swayEnd);
+
+      rosePetalsLayer.appendChild(petal);
+    }
+  }
 })();

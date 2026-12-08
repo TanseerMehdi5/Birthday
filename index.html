@@ -19,9 +19,8 @@
   <!-- Soft Lavender & Cherry-Petal Glowing Bokeh Canvas -->
   <canvas id="bokeh-canvas" aria-hidden="true"></canvas>
 
-  <!-- Ambient Lavender & Cherry Aura -->
-  <div class="ambient-aura aura-lavender" aria-hidden="true"></div>
-  <div class="ambient-aura aura-cherry" aria-hidden="true"></div>
+  <!-- 3D Falling Rose Petals Layer -->
+  <div id="rose-petals-layer" aria-hidden="true"></div>
 
   <!-- Floating 3D Balloons & Sparkles Layer (triggered on candle blow-out) -->
   <div id="celebration-layer" aria-hidden="true"></div>
@@ -32,7 +31,7 @@
     class="music-toggle hidden"
     type="button"
     aria-label="Mute background music"
-    title="Toggle Violin Music"
+    title="Toggle Music"
   >
     <span class="music-icon-unmuted" aria-hidden="true">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -73,7 +72,7 @@
           </span>
         </button>
 
-        <p class="entry-hint">Turn up your volume for a romantic solo violin melody</p>
+        <p class="entry-hint">Turn up your volume for a romantic melody</p>
       </div>
     </div>
   </div>
@@ -433,7 +432,7 @@
           </button>
         </div>
 
-        <p id="cake-instruction" class="cake-instruction reveal-on-scroll">
+        <p id="cake-instruction" class="cake-instruction">
           Make a wish &amp; tap the candle to blow it out
         </p>
 
@@ -553,6 +552,7 @@
       <div class="container">
         <article class="letter-card tilt-3d reveal-on-scroll">
           <div class="letter-inner-border">
+            <img class="letter-vilt-overlay" src="wilt.avif" alt="" aria-hidden="true" />
             <header class="letter-header">
               <p class="section-eyebrow">For You, Always</p>
               <h2 class="letter-heading">A Letter From My Heart</h2>
@@ -613,10 +613,9 @@
     </div>
   </div>
 
-  <!-- Hidden YouTube Background Song Player ("Jaane Woh Kaise Log The") -->
-  <div id="yt-bg-player" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;"></div>
+  <!-- Background Song Player -->
+  <audio id="bg-audio" loop preload="auto" src="Tumne_Jab_Zulf-e-Pareshan_Ko_Sanwara_Hoga_MP3_128kbps.mp3"></audio>
 
   <script src="script.js"></script>
-  <script src="https://www.youtube.com/iframe_api"></script>
 </body>
 </html>
